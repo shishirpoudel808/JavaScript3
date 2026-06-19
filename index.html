@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Math Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .calculator {
+            width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            border: 1px solid #999;
+        }
+
+        input, select {
+            width: 80px;
+            padding: 8px;
+            margin: 10px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 15px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <h2>Simple Math Calculator</h2>
+
+    <input type="text" id="txtNo1">
+
+    <select id="ddOperator">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+    </select>
+
+    <input type="text" id="txtNo2">
+
+    <br>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function calculate() {
+
+    let num1 = document.getElementById("txtNo1").value;
+    let num2 = document.getElementById("txtNo2").value;
+    let operator = document.getElementById("ddOperator").value;
+
+    // Validation
+    if (num1 === "" || num2 === "") {
+        document.getElementById("result").innerHTML =
+            "<span class='error'>Please enter both numbers.</span>";
+        return;
+    }
+
+    if (isNaN(num1) || isNaN(num2)) {
+        document.getElementById("result").innerHTML =
+            "<span class='error'>Numbers only!</span>";
+        return;
+    }
+
+    num1 = parseFloat(num1);
+    num2 = parseFloat(num2);
+
+    let answer;
+
+    if (operator === "+") {
+        answer = num1 + num2;
+    }
+    else if (operator === "-") {
+        answer = num1 - num2;
+    }
+    else if (operator === "*") {
+        answer = num1 * num2;
+    }
+    else if (operator === "/") {
+
+        if (num2 === 0) {
+            document.getElementById("result").innerHTML =
+                "<span class='error'>Cannot divide by zero.</span>";
+            return;
+        }
+
+        answer = num1 / num2;
+    }
+
+    document.getElementById("result").innerHTML =
+        num1 + " " + operator + " " + num2 + " = " + answer;
+}
+</script>
+
+</body>
+</html>
